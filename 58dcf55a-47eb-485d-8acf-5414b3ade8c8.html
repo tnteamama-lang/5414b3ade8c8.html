@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAVARA FF - متجر شحن جواهر فري فاير</title>
+    <meta name="description" content="اشتر جواهر فري فاير بأمان وسرعة. GAVARA FF تقدم خدمة شحن جواهر آمنة مع خيارات دفع متعددة: فيزا، جوجل باي، وبنفت باي البحرين.">
+    <meta name="keywords" content="جواهر فري فاير, شحن جواهر, جافارا اف اف, فري فاير, دفع بحريني, بنفت باي, جوجل باي, فيزا">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#FF4655",
+                        secondary: "#1C1C1E",
+                        accent: "#FFD700",
+                        dark: "#0A0A0A",
+                        light: "#F5F5F5"
+                    },
+                    fontFamily: {
+                        'cairo': ['Cairo', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+        .lang-switcher.active {
+            background-color: #FF4655;
+            color: white;
+        }
+        .diamond-card {
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        .diamond-card:hover {
+            transform: translateY(-5px);
+            border-color: #FF4655;
+            box-shadow: 0 10px 25px rgba(255, 70, 85, 0.2);
+        }
+        .vip-card {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: #000;
+        }
+        .testimonial-card {
+            background: linear-gradient(135deg, #1C1C1E 0%, #2D2D2F 100%);
+        }
+        .payment-method {
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+        .payment-method:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+        .badge {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background-color: #FF4655;
+            color: white;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body class="bg-dark text-white font-cairo min-h-screen">
+    <!-- Language Switcher -->
+    <div class="bg-secondary py-2 px-4">
+        <div class="container mx-auto flex justify-end">
+            <div class="flex space-x-2 space-x-reverse">
+                <button id="lang-ar" class="lang-switcher active px-3 py-1 rounded-md text-sm font-medium">العربية</button>
+                <button id="lang-en" class="lang-switcher px-3 py-1 rounded-md text-sm font-medium bg-gray-700 hover:bg-gray-600">English</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-secondary shadow-lg sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center">
+                        <span class="text-xl font-bold">GF</span>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-white">GAVARA FF</h1>
+                        <p class="text-accent text-sm">شحن جواهر فري فاير</p>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex space-x-8 space-x-reverse" id="nav-menu"></div>
+                
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <a href="#contact" class="bg-primary hover:bg-red-600 px-4 py-2 rounded-md font-medium transition-colors">تواصل معنا</a>
+                    <button id="mobile-menu-btn" class="md:hidden text-2xl">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 border-t border-gray-700 pt-4">
+                <div id="mobile-nav-menu" class="flex flex-col space-y-3"></div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-dark to-secondary opacity-90"></div>
+        <div class="relative container mx-auto px-4 py-16 md:py-24">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6" data-i18n="hero-title">اشحن جواهر فري فاير <span class="text-accent">بأمان</span> وسرعة</h2>
+                <p class="text-xl text-gray-300 mb-8" data-i18n="hero-subtitle">متجر GAVARA FF يقدم خدمة شحن جواهر آمنة وسريعة مع خصومات حصرية ودعم فني متواصل</p>
+                <div class="flex flex-wrap justify-center gap-4 mb-8">
+                    <div class="flex items-center space-x-2 space-x-reverse">
+                        <i class="fas fa-shield-alt text-accent text-xl"></i>
+                        <span data-i18n="secure-payment">دفع آمن</span>
+                    </div>
+                    <div class="flex items-center space-x-2 space-x-reverse">
+                        <i class="fas fa-bolt text-accent text-xl"></i>
+                        <span data-i18n="instant-delivery">توصيل فوري</span>
+                    </div>
+                    <div class="flex items-center space-x-2 space-x-reverse">
+                        <i class="fas fa-headset text-accent text-xl"></i>
+                        <span data-i18n="support-24">دعم 24/7</span>
+                    </div>
+                </div>
+                <a href="#diamonds" class="inline-block bg-primary hover:bg-red-600 text-white font-bold py-3 px-8 rounded-lg text-lg transition-all transform hover:scale-105" data-i18n="shop-now">اشتري الآن</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Diamond Packages -->
+    <section id="diamonds" class="py-16 bg-gray-900">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4" data-i18n="diamond-packages">باقات الجواهر</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto" data-i18n="diamond-description">اختر الباقة المناسبة لك واحصل على جواهر إضافية مجانية مع كل عملية شراء</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="diamond-grid"></div>
+        </div>
+    </section>
+
+    <!-- VIP Membership -->
+    <section class="py-16 bg-gradient-to-r from-yellow-900 to-yellow-800">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4" data-i18n="vip-membership">عضوية VIP</h2>
+                <p class="text-yellow-100 max-w-2xl mx-auto" data-i18n="vip-description">احصل على مزايا حصرية مع عضوية VIP</p>
+            </div>
+            
+            <div class="max-w-md mx-auto">
+                <div class="vip-card rounded-xl p-8 shadow-2xl relative">
+                    <div class="absolute top-4 left-4 bg-black text-accent px-3 py-1 rounded-full text-sm font-bold">VIP</div>
+                    <div class="text-center">
+                        <h3 class="text-2xl font-bold mb-6 text-black" data-i18n="vip-title">عضوية VIP المميزة</h3>
+                        
+                        <div class="space-y-4 mb-8 text-right">
+                            <div class="flex justify-between items-center p-3 bg-yellow-100 rounded-lg">
+                                <span class="font-bold text-black" data-i18n="weekly-discount">أسبوعية مخفضة</span>
+                                <span class="text-lg font-bold text-black">$0.44</span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 bg-yellow-100 rounded-lg">
+                                <span class="font-bold text-black" data-i18n="weekly-normal">أسبوعية عادية</span>
+                                <span class="text-lg font-bold text-black">$1.94</span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 bg-yellow-100 rounded-lg">
+                                <span class="font-bold text-black" data-i18n="monthly">شهرية</span>
+                                <span class="text-lg font-bold text-black">$10.90</span>
+                            </div>
+                        </div>
+                        
+                        <button class="w-full bg-black hover:bg-gray-900 text-accent font-bold py-3 px-6 rounded-lg text-lg transition-colors" data-i18n="subscribe-vip">اشترك في VIP</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Methods -->
+    <section class="py-16 bg-secondary">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4" data-i18n="payment-methods">طرق الدفع</h2>
+                <p class="text-gray-400" data-i18n="payment-description">ادفع بأمان باستخدام الطرق المتاحة لدينا</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto" id="payment-grid"></div>
+            
+            <div class="mt-12 text-center">
+                <p class="text-gray-400 mb-4" data-i18n="currency-note">جميع الأسعار بالدولار الأمريكي (USD)</p>
+                <div class="bg-gray-800 rounded-lg p-4 inline-block">
+                    <p class="text-accent font-bold" data-i18n="conversion-note">عند الشراء: يتم تحويل المكالمة بنكياً لاستكمال عملية الدفع</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-16 bg-dark">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4" data-i18n="testimonials">آراء العملاء</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto" data-i18n="testimonials-description">أكثر من 5000 عميل وثقوا بأمان وسرعة خدمتنا</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="testimonials-grid"></div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-16 bg-gray-900">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4" data-i18n="contact-us">اتصل بنا</h2>
+                <p class="text-gray-400" data-i18n="contact-description">نحن هنا لمساعدتك على مدار الساعة</p>
+            </div>
+            
+            <div class="max-w-2xl mx-auto">
+                <div class="bg-secondary rounded-xl p-8 shadow-lg">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-xl font-bold mb-6" data-i18n="contact-info">معلومات الاتصال</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center space-x-3 space-x-reverse">
+                                    <i class="fas fa-envelope text-primary text-xl"></i>
+                                    <div>
+                                        <p class="text-gray-400" data-i18n="email-label">البريد الإلكتروني</p>
+                                        <a href="mailto:ayhaaf84@gmail.com" class="text-white hover:text-accent">ayhaaf84@gmail.com</a>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-3 space-x-reverse">
+                                    <i class="fas fa-phone text-primary text-xl"></i>
+                                    <div>
+                                        <p class="text-gray-400" data-i18n="phone-label">رقم الهاتف</p>
+                                        <a href="tel:+97336653328" class="text-white hover:text-accent">+973 3665 3328</a>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-3 space-x-reverse">
+                                    <i class="fas fa-map-marker-alt text-primary text-xl"></i>
+                                    <div>
+                                        <p class="text-gray-400" data-i18n="location-label">الموقع</p>
+                                        <p class="text-white">البحرين</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-xl font-bold mb-6" data-i18n="support-hours">ساعات الدعم</h3>
+                            <div class="space-y-3">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400" data-i18n="everyday">كل يوم</span>
+                                    <span class="text-white">24/7</span>
+                                </div>
+                                <div class="pt-4 border-t border-gray-700">
+                                    <p class="text-gray-400 mb-2" data-i18n="response-time">وقت الاستجابة</p>
+                                    <p class="text-accent font-bold" data-i18n="response-value">خلال 15 دقيقة</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12">
+        <div class="container mx-auto px-4">
+            <div class="text-center">
+                <div class="flex justify-center items-center space-x-4 space-x-reverse mb-6">
+                    <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
+                        <span class="text-lg font-bold">GF</span>
+                    </div>
+                    <h3 class="text-2xl font-bold">GAVARA FF</h3>
+                </div>
+                
+                <p class="text-gray-400 mb-8 max-w-2xl mx-auto" data-i18n="footer-note">خدمة شحن جواهر فري فاير الآمنة والسريعة. نحن نضمن التسليم الفوري والأمان التام لمدفوعاتك.</p>
+                
+                <div class="flex justify-center space-x-6 space-x-reverse mb-8" id="footer-links"></div>
+                
+                <div class="border-t border-gray-800 pt-8">
+                    <p class="text-gray-500" data-i18n="copyright">© 2024 GAVARA FF. جميع الحقوق محفوظة.</p>
+                    <p class="text-gray-500 text-sm mt-2" data-i18n="disclaimer">فري فاير هي علامة تجارية مسجلة لشركة Garena. نحن لسنا مرتبطين بشركة Garena.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Data layer
+        const navigationItems = [
+            { "label": "الرئيسية", "href": "#hero", "icon": "fas fa-home" },
+            { "label": "الباقات", "href": "#diamonds", "icon": "fas fa-gem" },
+            { "label": "VIP", "href": "#vip", "icon": "fas fa-crown" },
+            { "label": "الدفع", "href": "#payment", "icon": "fas fa-credit-card" },
+            { "label": "آراء العملاء", "href": "#testimonials", "icon": "fas fa-comment" },
+            { "label": "اتصل بنا", "href": "#contact", "icon": "fas fa-phone" }
+        ];
+
+        const diamondPackages = [
+            { 
+                "diamonds": 100, 
+                "bonus": 0, 
+                "price": "1.00", 
+                "originalPrice": "1.00", 
+                "popular": false,
+                "image": "https://picsum.photos/400/300?random=1",
+                "alt": "100 diamonds package"
+            },
+            { 
+                "diamonds": 300, 
+                "bonus": 10, 
+                "price": "3.40", 
+                "originalPrice": "3.50", 
+                "popular": false,
+                "image": "https://picsum.photos/400/300?random=2",
+                "alt": "310 diamonds package"
+            },
+            { 
+                "diamonds": 500, 
+                "bonus": 20, 
+                "price": "5.44", 
+                "originalPrice": "5.70", 
+                "popular": true,
+                "image": "https://picsum.photos/400/300?random=3",
+                "alt": "520 diamonds package"
+            },
+            { 
+                "diamonds": 1000, 
+                "bonus": 60, 
+                "price": "10.90", 
+                "originalPrice": "11.50", 
+                "popular": false,
+                "image": "https://picsum.photos/400/300?random=4",
+                "alt": "1060 diamonds package"
+            },
+            { 
+                "diamonds": 2000, 
+                "bonus": 180, 
+                "price": "21.90", 
+                "originalPrice": "23.00", 
+                "popular": false,
+                "image": "https://picsum.photos/400/300?random=5",
+                "alt": "2180 diamonds package"
+            },
+            { 
+                "diamonds": 5000, 
+                "bonus": 600, 
+                "price": "54.90", 
+                "originalPrice": "57.50", 
+                "popular": true,
+                "image": "https://picsum.photos/400/300?random=6",
+                "alt": "5600 diamonds package"
+            }
+        ];
+
+        const paymentMethods = [
+            { "name": "Visa", "icon": "fab fa-cc-visa", "color": "text-blue-500" },
+            { "name": "Google Pay", "icon": "fab fa-google-pay", "color": "text-red-500" },
+            { "name": "BenefitPay", "icon": "fas fa-mobile-alt", "color": "text-green-500" },
+            { "name": "Bank Transfer", "icon": "fas fa-university", "color": "text-purple-500" }
+        ];
+
+        const testimonials = [
+            { 
+                "name": "أحمد القحطاني", 
+                "rating": 5, 
+                "text": "خدمة ممتازة وسريعة! حصلت على الجواهر خلال دقائق. شكرًا GAVARA FF!", 
+                "avatar": "https://picsum.photos/100/100?random=7",
+                "date": "قبل يومين"
+            },
+            { 
+                "name": "سارة البحرينية", 
+                "rating": 5, 
+                "text": "أستخدم الموقع منذ 6 أشهر وآمن تمامًا. الدعم الفني سريع الاستجابة.", 
+                "avatar": "https://picsum.photos/100/100?random=8",
+                "date": "قبل أسبوع"
+            },
+            { 
+                "name": "محمد الكويتي", 
+                "rating": 4, 
+                "text": "تجربة جيدة جدًا، الأسعار مناسبة والتسليم فوري. أنصح الجميع!", 
+                "avatar": "https://picsum.photos/100/100?random=9",
+                "date": "قبل 3 أيام"
+            },
+            { 
+                "name": "فاطمة العمانية", 
+                "rating": 5, 
+                "text": "المعاملات آمنة والجواهر تصل فورًا. أفضل موقع لشحن فري فاير!", 
+                "avatar": "https://picsum.photos/100/100?random=10",
+                "date": "قبل شهر"
+            },
+            { 
+                "name": "خالد السعودي", 
+                "rating": 5, 
+                "text": "بنفت باي سهل وسريع. الجواهر تصل خلال 5 دقائق. ممتاز!", 
+                "avatar": "https://picsum.photos/100/100?random=11",
+                "date": "أمس"
+            },
+            { 
+                "name": "نورة القطرية", 
+                "rating": 4, 
+                "text": "خدمة محترفة، الدعم يساعدك خطوة بخطوة. أنصح بهم بشدة.", 
+                "avatar": "https://picsum.photos/100/100?random=12",
+                "date": "قبل أسبوعين"
+            }
+        ];
+
+        const footerLinks = [
+            { "label": "الشروط والأحكام", "href": "#terms" },
+            { "label": "سياسة الخصوصية", "href": "#privacy" },
+            { "label": "الأسئلة الشائعة", "href": "#faq" },
+            { "label": "طريقة الاستخدام", "href": "#how-to" },
+            { "label": "المساعدة", "href": "#help" }
+        ];
+
+        const translations = {
+            ar: {
+                "hero-title": "اشحن جواهر فري فاير <span class='text-accent'>بأمان</span> وسرعة",
+                "hero-subtitle": "متجر GAVARA FF يقدم خدمة شحن جواهر آمنة وسريعة مع خصومات حصرية ودعم فني متواصل",
+                "secure-payment": "دفع آمن",
+                "instant-delivery": "توصيل فوري",
+                "support-24": "دعم 24/7",
+                "shop-now": "اشتري الآن",
+                "diamond-packages": "باقات الجواهر",
+                "diamond-description": "اختر الباقة المناسبة لك واحصل على جواهر إضافية مجانية مع كل عملية شراء",
+                "vip-membership": "عضوية VIP",
+                "vip-description": "احصل على مزايا حصرية مع عضوية VIP",
+                "vip-title": "عضوية VIP المميزة",
+                "weekly-discount": "أسبوعية مخفضة",
+                "weekly-normal": "أسبوعية عادية",
+                "monthly": "شهرية",
+                "subscribe-vip": "اشترك في VIP",
+                "payment-methods": "طرق الدفع",
+                "payment-description": "ادفع بأمان باستخدام الطرق المتاحة لدينا",
+                "currency-note": "جميع الأسعار بالدولار الأمريكي (USD)",
+                "conversion-note": "عند الشراء: يتم تحويل المكالمة بنكياً لاستكمال عملية الدفع",
+                "testimonials": "آراء العملاء",
+                "testimonials-description": "أكثر من 5000 عميل وثقوا بأمان وسرعة خدمتنا",
+                "contact-us": "اتصل بنا",
+                "contact-description": "نحن هنا لمساعدتك على مدار الساعة",
+                "contact-info": "معلومات الاتصال",
+                "email-label": "البريد الإلكتروني",
+                "phone-label": "رقم الهاتف",
+                "location-label": "الموقع",
+                "support-hours": "ساعات الدعم",
+                "everyday": "كل يوم",
+                "response-time": "وقت الاستجابة",
+                "response-value": "خلال 15 دقيقة",
+                "footer-note": "خدمة شحن جواهر فري فاير الآمنة والسريعة. نحن نضمن التسليم الفوري والأمان التام لمدفوعاتك.",
+                "copyright": "© 2024 GAVARA FF. جميع الحقوق محفوظة.",
+                "disclaimer": "فري فاير هي علامة تجارية مسجلة لشركة Garena. نحن لسنا مرتبطين بشركة Garena.",
+                "buy-now": "اشتري الآن",
+                "diamonds-total": "جواهر",
+                "bonus-diamonds": "جواهر إضافية",
+                "save": "وفر",
+                "most-popular": "الأكثر شيوعاً"
+            },
+            en: {
+                "hero-title": "Recharge Free Fire Diamonds <span class='text-accent'>Safely</span> & Fast",
+                "hero-subtitle": "GAVARA FF store offers safe and fast diamond recharge service with exclusive discounts and 24/7 support",
+                "secure-payment": "Secure Payment",
+                "instant-delivery": "Instant Delivery",
+                "support-24": "24/7 Support",
+                "shop-now": "Shop Now",
+                "diamond-packages": "Diamond Packages",
+                "diamond-description": "Choose the package that suits you and get free bonus diamonds with every purchase",
+                "vip-membership": "VIP Membership",
+                "vip-description": "Get exclusive benefits with VIP membership",
+                "vip-title": "Premium VIP Membership",
+                "weekly-discount": "Weekly Discounted",
+                "weekly-normal": "Weekly Normal",
+                "monthly": "Monthly",
+                "subscribe-vip": "Subscribe to VIP",
+                "payment-methods": "Payment Methods",
+                "payment-description": "Pay safely using our available methods",
+                "currency-note": "All prices in US Dollars (USD)",
+                "conversion-note": "When purchasing: The call is transferred bank-wise to complete the payment",
+                "testimonials": "Customer Reviews",
+                "testimonials-description": "Over 5000 customers have trusted our safe and fast service",
+                "contact-us": "Contact Us",
+                "contact-description": "We're here to help you 24/7",
+                "contact-info": "Contact Information",
+                "email-label": "Email",
+                "phone-label": "Phone Number",
+                "location-label": "Location",
+                "support-hours": "Support Hours",
+                "everyday": "Every Day",
+                "response-time": "Response Time",
+                "response-value": "Within 15 minutes",
+                "footer-note": "Safe and fast Free Fire diamond recharge service. We guarantee instant delivery and complete payment security.",
+                "copyright": "© 2024 GAVARA FF. All rights reserved.",
+                "disclaimer": "Free Fire is a registered trademark of Garena. We are not affiliated with Garena.",
+                "buy-now": "Buy Now",
+                "diamonds-total": "Diamonds",
+                "bonus-diamonds": "Bonus Diamonds",
+                "save": "Save",
+                "most-popular": "Most Popular"
+            }
+        };
+
+        // Reusable render functions
+        function renderNavItems(items) {
+            return items.map(item => `
+                <a href="${item.href}" class="text-gray-300 hover:text-white hover:bg-gray-800 px-3 py-2 rounded-md transition-colors flex items-center space-x-2 space-x-reverse">
+                    <i class="${item.icon}"></i>
+                    <span>${item.label}</span>
+                </a>
+            `).join('');
+        }
+
+        function renderDiamondCards(packages) {
+            return packages.map(pkg => `
+                <div class="diamond-card bg-secondary rounded-xl p-6 relative ${pkg.popular ? 'border-2 border-accent' : ''}">
+                    ${pkg.popular ? '<div class="badge"><span data-i18n="most-popular">الأكثر شيوعاً</span></div>' : ''}
+                    
+                    <div class="text-center mb-6">
+                        <img src="${pkg.image}" alt="${pkg.alt}" class="w-full h-48 object-cover rounded-lg mb-4" loading="lazy">
+                        <h3 class="text-2xl font-bold mb-2">${pkg.diamonds} <span data-i18n="diamonds-total">جواهر</span></h3>
+                        ${pkg.bonus > 0 ? `<p class="text-accent mb-2">+${pkg.bonus} <span data-i18n="bonus-diamonds">جواهر إضافية</span></p>` : ''}
+                    </div>
+                    
+                    <div class="text-center mb-6">
+                        <div class="text-3xl font-bold text-primary mb-2">$${pkg.price}</div>
+                        ${pkg.originalPrice !== pkg.price ? `
+                            <div class="text-gray-400 line-through">$${pkg.originalPrice}</div>
+                            <div class="text-green-500 text-sm font-bold mt-1">
+                                <span data-i18n="save">وفر</span> $${(parseFloat(pkg.originalPrice) - parseFloat(pkg.price)).toFixed(2)}
+                            </div>
+                        ` : ''}
+                    </div>
+                    
+                    <button class="w-full bg-primary hover:bg-red-600 text-white font-bold py-3 rounded-lg transition-colors" 
+                            onclick="handlePurchase(${pkg.diamonds})" data-i18n="buy-now">
+                        اشتري الآن
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function renderPaymentMethods(methods) {
+            return methods.map(method => `
+                <div class="payment-method bg-gray-800 rounded-lg p-6 text-center hover:bg-gray-700 transition-all">
+                    <i class="${method.icon} ${method.color} text-5xl mb-4"></i>
+                    <h4 class="text-lg font-bold">${method.name}</h4>
+                </div>
+            `).join('');
+        }
+
+        function renderTestimonials(reviews) {
+            return reviews.slice(0, 3).map(review => `
+                <div class="testimonial-card rounded-xl p-6">
+                    <div class="flex items-center mb-4">
+                        <img src="${review.avatar}" alt="${review.name}" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">${review.name}</h4>
+                            <div class="flex text-yellow-400">
+                                ${'<i class="fas fa-star"></i>'.repeat(review.rating)}
+                                ${'<i class="far fa-star"></i>'.repeat(5 - review.rating)}
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-4">"${review.text}"</p>
+                    <div class="text-gray-400 text-sm text-left">${review.date}</div>
+                </div>
+            `).join('');
+        }
+
+        function renderFooterLinks(links) {
+            return links.map(link => `
+                <a href="${link.href}" class="text-gray-400 hover:text-white transition-colors">${link.label}</a>
+            `).join('');
+        }
+
+        function renderStars(rating) {
+            let stars = '';
+            for (let i = 1; i <= 5; i++) {
+                if (i <= rating) {
+                    stars += '<i class="fas fa-star text-yellow-400"></i>';
+                } else {
+                    stars += '<i class="far fa-star text-gray-400"></i>';
+                }
+            }
+            return stars;
+        }
+
+        // Initialize page with Arabic
+        let currentLang = 'ar';
+
+        function updateLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            
+            // Update language switcher
+            document.querySelectorAll('.lang-switcher').forEach(btn => {
+                btn.classList.remove('active', 'bg-primary');
+                btn.classList.add('bg-gray-700');
+            });
+            document.getElementById(`lang-${lang}`).classList.add('active', 'bg-primary');
+            document.getElementById(`lang-${lang}`).classList.remove('bg-gray-700');
+            
+            // Update all translatable elements
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    element.innerHTML = translations[lang][key];
+                }
+            });
+            
+            // Update navigation
+            if (lang === 'en') {
+                navigationItems.forEach((item, index) => {
+                    const enLabels = ["Home", "Packages", "VIP", "Payment", "Testimonials", "Contact"];
+                    item.label = enLabels[index];
+                });
+            } else {
+                navigationItems.forEach((item, index) => {
+                    const arLabels = ["الرئيسية", "الباقات", "VIP", "الدفع", "آراء العملاء", "اتصل بنا"];
+                    item.label = arLabels[index];
+                });
+            }
+            
+            // Re-render navigation
+            document.getElementById('nav-menu').innerHTML = renderNavItems(navigationItems);
+            document.getElementById('mobile-nav-menu').innerHTML = renderNavItems(navigationItems);
+        }
+
+        function handlePurchase(diamonds) {
+            alert(currentLang === 'ar' 
+                ? `سيتم تحويلك لصفحة الدفع لشراء ${diamonds} جوهرة. سيتصل بك ممثل خدمة العملاء لاستكمال العملية.`
+                : `You will be redirected to payment page for ${diamonds} diamonds. A customer service representative will call you to complete the process.`);
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Render all sections
+            document.getElementById('nav-menu').innerHTML = renderNavItems(navigationItems);
+            document.getElementById('mobile-nav-menu').innerHTML = renderNavItems(navigationItems);
+            document.getElementById('diamond-grid').innerHTML = renderDiamondCards(diamondPackages);
+            document.getElementById('payment-grid').innerHTML = renderPaymentMethods(paymentMethods);
+            document.getElementById('testimonials-grid').innerHTML = renderTestimonials(testimonials);
+            document.getElementById('footer-links').innerHTML = renderFooterLinks(footerLinks);
+            
+            // Mobile menu toggle
+            document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+                const menu = document.getElementById('mobile-menu');
+                menu.classList.toggle('hidden');
+                this.innerHTML = menu.classList.contains('hidden') 
+                    ? '<i class="fas fa-bars"></i>' 
+                    : '<i class="fas fa-times"></i>';
+            });
+            
+            // Language switcher
+            document.getElementById('lang-ar').addEventListener('click', () => updateLanguage('ar'));
+            document.getElementById('lang-en').addEventListener('click', () => updateLanguage('en'));
+            
+            // Smooth scrolling for navigation links
+            document.addEventListener('click', function(event) {
+                if (event.target.matches('a[href^="#"]')) {
+                    event.preventDefault();
+                    const targetId = event.target.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Close mobile menu if open
+                        const mobileMenu = document.getElementById('mobile-menu');
+                        if (!mobileMenu.classList.contains('hidden')) {
+                            mobileMenu.classList.add('hidden');
+                            document.getElementById('mobile-menu-btn').innerHTML = '<i class="fas fa-bars"></i>';
+                        }
+                    }
+                }
+            });
+            
+            // Set default language to Arabic
+            updateLanguage('ar');
+        });
+    </script>
+</body>
+</html>
